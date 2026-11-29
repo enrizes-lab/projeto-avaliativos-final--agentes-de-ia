@@ -1,5 +1,9 @@
 import os
+import sys
 from typing import Any, Dict, Optional
+
+# Garante que a raiz do saas-agent esteja no sys.path para importação de agent.*
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, status
 from fastapi.responses import HTMLResponse
