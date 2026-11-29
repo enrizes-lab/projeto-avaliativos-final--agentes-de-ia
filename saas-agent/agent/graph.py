@@ -25,7 +25,7 @@ def obter_llm():
         # Permite carregar mesmo sem chave em testes de importação
         pass
 
-    modelo = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+    modelo = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
     return ChatGroq(
         api_key=groq_api_key,
         model=modelo,
