@@ -25,11 +25,13 @@ def obter_llm():
         # Permite carregar mesmo sem chave em testes de importação
         pass
 
-    modelo = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
+    modelo = os.getenv("GROQ_MODEL", "qwen/qwen3.8-27b")
+    max_tokens = int(os.getenv("GROQ_MAX_TOKENS", "600"))
     return ChatGroq(
         api_key=groq_api_key,
         model=modelo,
-        temperature=0.0
+        temperature=0.0,
+        max_tokens=max_tokens
     )
 
 
