@@ -31,26 +31,26 @@ A aplicação foi estruturada em duas camadas desacopladas que se comunicam via 
 
 ```mermaid
 flowchart TD
-    CS([👤 Analista de CS / Swagger / Web UI]) -->|POST /agent/executar<br>Instrução em linguagem natural| API[⚡ API FastAPI do Agente]
+    CS(["👤 Analista de CS / Swagger / Web UI"]) -->|"POST /agent/executar (Linguagem Natural)"| API["⚡ API FastAPI do Agente"]
 
     subgraph LangGraph_Workflow ["🧠 Orquestração no LangGraph (StateGraph)"]
-        API --> NodeAgent[🤖 Nó Agente: Raciocínio LLM + Prompts]
-        NodeAgent --> CondEdge{🤔 Decisão:<br>Executar Ferramenta?}
+        API --> NodeAgent["🤖 Nó Agente: Raciocínio LLM + Prompts"]
+        NodeAgent --> CondEdge{"🤔 Decisão: Executar Ferramenta?"}
         
-        CondEdge -->|Sim (tool_calls)| NodeTools[🛠️ Nó Ferramentas: ToolNode + Validações Pydantic]
-        NodeTools -->|Atualiza Estado Tipado| NodeAgent
+        CondEdge -->|"Sim: Executa Ferramentas"| NodeTools["🛠️ Nó Ferramentas: ToolNode + Pydantic"]
+        NodeTools -->|"Atualiza Estado Tipado"| NodeAgent
         
-        CondEdge -->|Não / Resumo Concluído| NodeFinalizar[📝 Nó Finalizar: Consolidação e Parecer]
-        NodeFinalizar --> END((🏁 Fim do Grafo))
+        CondEdge -->|"Não: Conclui Resumo"| NodeFinalizar["📝 Nó Finalizar: Consolidação e Parecer"]
+        NodeFinalizar --> END_NODE(("🏁 Fim do Grafo"))
     end
 
     subgraph SaaS_Base ["🏢 Sistema SaaS Base (HTTP REST)"]
-        NodeTools -->|GET /empresas?nome=...| EndpointEmpresas[🔍 Buscar Empresa]
-        NodeTools -->|GET /assinaturas/:id| EndpointAssinaturas[📋 Consultar Assinatura]
-        NodeTools -->|POST /assinaturas/:id/creditos| EndpointCreditos[💰 Incluir Créditos]
+        NodeTools -->|"GET /empresas?nome=..."| EndpointEmpresas["🔍 Buscar Empresa"]
+        NodeTools -->|"GET /assinaturas/:id"| EndpointAssinaturas["📋 Consultar Assinatura"]
+        NodeTools -->|"POST /assinaturas/:id/creditos"| EndpointCreditos["💰 Incluir Créditos"]
     end
 
-    END -->|📦 JSON Estruturado| CS
+    END_NODE -->|"JSON Estruturado"| CS
 ```
 
 ---
