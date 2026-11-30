@@ -102,62 +102,56 @@ O agente segue estritamente o **Princípio do Menor Privilégio** e possui camad
 
 ### 📋 Pré-requisitos
 - 🐍 **Python 3.11+**
-- 🐳 **Docker** e **Docker Compose**
+- 🐳 **Docker** e **Docker Compose** *(opcional, se desejar rodar o Postgres em container)*
 - 🔑 Chave de API da **Groq** ([obtenha gratuitamente no console da Groq](https://console.groq.com/keys))
 
 ---
 
-### 🚀 Passo 1: Subir o Sistema SaaS Base (Docker)
+### ⚡ Modo Rápido: Inicializador Unificado (Recomendado - 1 Único Terminal)
 
-```bash
-cd api-saas
-docker compose up -d --build
-```
+Para facilitar a execução e testes locais sem a necessidade de múltiplos terminais ou containers Docker, o projeto inclui o script `iniciar_tudo.py`, que sobe tanto o **SaaS Base** (porta 8000 com SQLite local e dados de teste) quanto o **Agente de IA** (porta 8001):
 
-Verifique se a API do SaaS está ativa acessando a documentação interativa:
-- 📖 Swagger SaaS Base: **http://localhost:8000/docs**
+1. **Configure o `.env`:**
+   ```bash
+   cp saas-agent/.env.example saas-agent/.env
+   # Edite saas-agent/.env e adicione sua GROQ_API_KEY
+   ```
+
+2. **Crie e ative o ambiente virtual:**
+   ```bash
+   python3.11 -m venv saas-agent/.venv
+   source saas-agent/.venv/bin/activate
+   pip install fastapi uvicorn httpx pydantic python-dotenv groq langchain-core langchain-groq langgraph sqlalchemy pydantic-settings
+   ```
+
+3. **Inicie todo o sistema com um único comando:**
+   ```bash
+   python iniciar_tudo.py
+   ```
+
+Ambos os serviços estarão online imediatamente:
+- 🏢 **SaaS Base:** `http://localhost:8000` (Swagger: `/docs`)
+- 🤖 **Painel Web do Agente:** **[http://localhost:8001](http://localhost:8001)**
+- 📑 **Swagger do Agente:** `http://localhost:8001/docs`
 
 ---
 
-### ⚙️ Passo 2: Configurar a Camada do Agente (`saas-agent`)
+### 🐳 Modo Alternativo: Execução com Docker
 
-1. Acesse o diretório do agente:
+Se preferir executar o SaaS Base via Docker Compose:
+
+1. **Subir o SaaS Base em container:**
+   ```bash
+   cd api-saas
+   docker compose up -d --build
+   ```
+
+2. **Subir o Agente separadamente:**
    ```bash
    cd ../saas-agent
-   ```
-
-2. Crie e ative o ambiente virtual:
-   ```bash
-   python3.11 -m venv .venv
    source .venv/bin/activate
+   python api/server.py
    ```
-
-3. Instale as dependências:
-   ```bash
-   pip install fastapi uvicorn httpx pydantic python-dotenv groq langchain-core langchain-groq langgraph
-   ```
-
-4. Configure o arquivo de variáveis de ambiente:
-   ```bash
-   cp .env.example .env
-   ```
-   Edite o `.env` e insira sua chave da Groq:
-   ```env
-   GROQ_API_KEY=gsk_sua_chave_real_aqui
-   GROQ_MODEL=qwen/qwen3.8-27b
-   SAAS_API_URL=http://localhost:8000
-   AGENT_HOST=0.0.0.0
-   AGENT_PORT=8001
-   ```
-
----
-
-### 🌐 Passo 3: Iniciar a API FastAPI do Agente
-
-```bash
-python api/server.py
-```
-O servidor inicializará em: **http://localhost:8001**
 
 Você tem **dois modos de visualização no navegador**:
 1. 🎨 **Painel Visual Interativo (Chat Web):** Acesse **[http://localhost:8001](http://localhost:8001)**
