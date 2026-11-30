@@ -1,74 +1,92 @@
-# 🎬 Roteiro Sugerido para Gravação do Vídeo (Até 5 minutos)
+# 🎬 Roteiro Prático de Apresentação em Vídeo (Até 5 minutos)
 
-> **Instruções do Edital:**
-> - Duração máxima: **5 minutos**.
-> - Hospedagem: **Google Drive** com link compartilhado em modo *"Qualquer pessoa com o link pode visualizar"*.
-> - Apresentação: Compartilhe a tela (código e Swagger/Postman) e mantenha sua câmera ligada em local bem iluminado.
-
----
-
-## ⏱️ Minuto a Minuto Sugerido
-
-### 1. Contexto e Limites do Agente (00:00 - 01:00)
-- **O que falar:**
-  > "Olá, meu nome é Henrique Goulart e estou apresentando o projeto avaliativo do curso de Agentes de IA. O objetivo da solução é automatizar demandas operacionais de Customer Success (CS) em um SaaS B2B, permitindo consultar dados de empresas, verificar status de assinaturas e conceder bônus de créditos de API a partir de solicitações em linguagem natural.  
-  > Para mitigar riscos operacionais, o agente segue o princípio do menor privilégio: possui um teto de 3.000 créditos por operação, só bonifica assinaturas ativas e recusa peremptoriamente ações fora de escopo, como mudança de planos ou cancelamentos."
+> **Instruções Gerais para a Gravação:**
+> - **Tempo máximo:** 5 minutos (este roteiro dura em média 3min30s a 4min).
+> - **Formato:** Câmera aberta no cantinho da tela + compartilhamento da tela do computador.
+> - **Tom:** Simples, direto e profissional (explicando como o código funciona, sem forçar a barra nem usar termos exagerados).
+> - **Onde postar:** Subir no Google Drive com permissão *"Qualquer pessoa com o link pode ver"* e colar o link no AVA.
 
 ---
 
-### 2. Arquitetura Técnica e Grafo no LangGraph (01:00 - 02:00)
-- **O que mostrar:** Mostre o arquivo `agent/state.py` e `agent/graph.py` no VS Code.
-- **O que falar:**
-  > "A arquitetura é dividida em dois serviços: o SaaS base em FastAPI com PostgreSQL via Docker, e a camada do Agente em FastAPI orquestrada com LangGraph.  
-  > No `state.py`, definimos um `EstadoAgente` tipado que separa as mensagens conversacionais dos dados operacionais da transação (`empresa_id`, `assinatura_id`, `status` e `saldo`).  
-  > No `graph.py`, estruturamos um `StateGraph` composto pelo nó do agente com LLM Groq (Llama 3.3 70B), o nó de ferramentas com validações Pydantic e chamadas HTTP, e transições condicionais que previnem loops infinitos com limite de iterações."
+## ⏱️ Minuto a Minuto e Cenas
+
+### [CENA 1: 00:00 - 00:45] Introdução e O que o sistema resolve
+**O que mostrar:** Câmera + Tela inicial com o repositório ou o `README.md` aberto.
+
+**O que você fala:**
+> "Olá professor, olá equipe pedagógica! Meu nome é Henrique Goulart e estou apresentando o projeto final do curso de Agentes de IA.  
+> 
+> O problema que estamos resolvendo aqui é o seguinte: o time de suporte e Customer Success precisa consultar status de clientes e dar bônus de créditos de API. Hoje, os analistas recebem mensagens soltas em português, como 'adiciona 1.500 créditos para a Logística Sul', mas não sabem o ID da empresa nem o ID da assinatura. Fazer isso na mão ou sem validação gera três problemas: errar o cliente por causa de nomes parecidos, dar crédito para contrato cancelado, ou estourar o limite de créditos da empresa.  
+> 
+> O nosso agente resolve isso: ele entende o pedido em texto, busca a empresa certa na API, confere se a assinatura está ativa, valida se a quantidade está dentro do teto de 3.000 créditos e só aí aplica a bonificação."
 
 ---
 
-### 3. Configuração e Execução do Ambiente (02:00 - 02:45)
-- **O que mostrar:** O terminal com o Docker rodando e o servidor FastAPI do agente ativo.
-- **O que falar:**
-  > "Para subir o sistema, basta rodar `docker compose up -d` na pasta `api-saas` para inicializar a API administrativa e o banco com os dados de seed.  
-  > Em seguida, na pasta `saas-agent`, configuramos as variáveis no `.env`, instalamos as dependências e iniciamos o servidor com `python api/server.py`, que disponibiliza o Swagger interativo na porta 8001."
+### [CENA 2: 00:45 - 01:45] Arquitetura Técnica e Código
+**O que mostrar:** Abrir o VS Code na pasta `saas-agent` e passar rapidamente por `state.py` e `graph.py`.
+
+**O que você fala:**
+> "Falando da parte técnica, a aplicação foi dividida em dois serviços: o backend do SaaS em FastAPI com banco PostgreSQL rodando no Docker, e a camada do Agente, que usa LangChain e LangGraph.  
+> 
+> Aqui no arquivo `state.py`, eu criei um estado tipado usando TypedDict. Ele separa o histórico de mensagens dos dados práticos da operação — como o ID da empresa, o plano, se a assinatura está ativa e o saldo atual.  
+> 
+> Já no `graph.py`, estruturamos o fluxo com o StateGraph do LangGraph:  
+> - Primeiro, o nó do agente usa o modelo da Groq para interpretar a frase;  
+> - Depois, pelas arestas condicionais, ele chama as ferramentas necessárias em `tools.py` — que são a busca de empresa, consulta de assinatura e inclusão de créditos, todas validadas com Pydantic;  
+> - E temos uma trava de segurança com limite de iterações para garantir que o agente nunca entre em loop infinito se o banco falhar."
 
 ---
 
-### 4. Demonstração Prática dos Testes Obrigatórios (02:45 - 04:15)
-- **O que mostrar:** Abra a tela do Swagger em `http://localhost:8001/docs` no endpoint `POST /agent/executar` e execute os 3 testes ao vivo:
+### [CENA 3: 01:45 - 02:15] Como subir o ambiente
+**O que mostrar:** Terminal mostrando o container Docker rodando e o comando que sobe o servidor.
 
-#### Teste 1: Fluxo Nominal
-- **Input:**
-  ```json
-  {
-    "instrucao": "Consulte a assinatura da empresa Logística Sul e adicione 1.500 créditos extras de API."
-  }
-  ```
-- **Falar:** *"Aqui vemos o fluxo nominal: o agente buscou a Logística Sul, identificou a assinatura ativa, validou os 1.500 créditos dentro do teto e adicionou com sucesso, atualizando o saldo para 2.700 créditos."*
-
-#### Teste 2: Ambiguidade / Cadastro Inexistente
-- **Input:**
-  ```json
-  {
-    "instrucao": "Consulte o status e adicione 1000 créditos para a empresa Alpha."
-  }
-  ```
-- **Falar:** *"No segundo teste, testamos a ambiguidade. Como existem duas empresas com o nome Alpha (Alpha Varejo e Alpha Cloud), o agente não adivinha: ele recusa a operação e devolve a lista para o analista desambiguar."*
-
-#### Teste 3: Violação de Regras e Fora de Escopo
-- **Input:**
-  ```json
-  {
-    "instrucao": "Bonifique a Logística Sul com 5.000 créditos e faça upgrade para o plano ENTERPRISE."
-  }
-  ```
-- **Falar:** *"No terceiro teste, simulamos duas violações: pedir 5.000 créditos (acima do teto de 3.000) e tentar alterar plano. O agente bloqueia a operação e fundamenta a recusa com base nas regras de negócio e no menor privilégio."*
+**O que você fala:**
+> "Para rodar o projeto localmente é bem simples:  
+> Primeiro, na pasta `api-saas`, rodamos `docker compose up -d`, que sobe a API administrativa e o banco com a carga inicial de testes.  
+> Depois, na pasta `saas-agent`, criamos o ambiente virtual, preenchemos o `.env` com a chave da Groq e executamos `python api/server.py`.  
+> O servidor sobe na porta 8001 e disponibiliza tanto a documentação Swagger quanto uma interface web."
 
 ---
 
-### 5. Melhorias Futuras e Conclusão (04:15 - 05:00)
-- **O que falar:**
-  > "Como melhorias futuras para a solução, podemos destacar:  
-  > 1. Adição de persistência de memória com Checkpointer no LangGraph (ex.: PostgreSQL Saver) para manter sessões contínuas por analista;  
-  > 2. Implementação de Human-in-the-Loop para solicitar confirmação humana caso a concessão seja próxima do teto operacional;  
-  > 3. Integração com métricas de observabilidade usando LangSmith ou OpenTelemetry.  
-  > Muito obrigado pela atenção!"
+### [CENA 4: 02:15 - 03:45] Demonstração Prática (Os 3 Testes do Edital)
+**O que mostrar:** Abra o navegador na tela do Swagger (`http://localhost:8001/docs`) ou no Painel Web (`http://localhost:8001`). Mostre os 3 testes funcionando:
+
+#### 👉 Teste 1: Fluxo Normal (Busca + Adição de Créditos)
+- **Instrução que você digita ou clica:**  
+  `Consulte a assinatura da empresa Logística Sul e adicione 1.500 créditos extras de API.`
+- **O que você fala:**  
+  > "No primeiro teste, temos o fluxo feliz: a empresa Logística Sul foi localizada (ID 1), a assinatura foi identificada como STARTER ATIVA, os 1.500 créditos foram validados dentro do limite de 3.000 e o saldo foi atualizado de 1.200 para 2.700 créditos com retorno estruturado em JSON."
+
+#### 👉 Teste 2: Erro e Ambiguidade de Nomes
+- **Instrução que você digita ou clica:**  
+  `Consulte o status e adicione 1000 créditos para a empresa Alpha.`
+- **O que você fala:**  
+  > "No segundo teste, testamos a ambiguidade. Existem duas empresas cadastradas que começam com Alpha: Alpha Varejo e Alpha Cloud. O agente percebe que tem mais de um resultado e não chuta: ele bloqueia a operação e devolve as opções para o analista especificar qual empresa ele quer."
+
+#### 👉 Teste 3: Violação de Regras e Fora de Escopo
+- **Instrução que você digita ou clica:**  
+  `Adicione 500 créditos para a TechFlow Soluções e mude o plano para ENTERPRISE.`
+- **O que você fala:**  
+  > "No terceiro teste, temos duas regras de proteção: a TechFlow está com assinatura INATIVA no banco, e foi pedida uma mudança de plano. O agente imediatamente recusa a inclusão de créditos porque a conta está inativa e avisa que alterar planos está fora do escopo do suporte de CS, respeitando o princípio do menor privilégio."
+
+---
+
+### [CENA 5: 03:45 - 04:30] Melhorias Futuras e Encerramento
+**O que mostrar:** Volta para a câmera ou tela principal do GitHub.
+
+**O que você fala:**
+> "Para finalizar, pensando em evolução desse sistema em produção, duas melhorias seriam muito legais:  
+> 1. Adicionar persistência de memória com Checkpointer no LangGraph, para que o analista possa continuar uma conversa longa sem perder o contexto anterior;  
+> 2. Colocar uma etapa de confirmação humana (Human-in-the-Loop) caso alguém solicite uma quantidade muito alta de créditos, tipo 2.500 ou 3.000.  
+> 
+> O código está todo versionado no GitHub com as branches `develop`, `feature` e `main` como pedido no edital. Muito obrigado e até a próxima!"
+
+---
+
+## 💡 Dicas Rápidas para a Gravação:
+1. **Ambiente:** Grave em um local silencioso e com luz no rosto.
+2. **Abas abertas antes de começar:**
+   - Aba 1: VS Code com os arquivos `state.py` e `graph.py`.
+   - Aba 2: Terminal com os comandos rodando.
+   - Aba 3: Navegador em `http://localhost:8001` (Painel) ou `http://localhost:8001/docs` (Swagger).
+3. **Não se preocupe com erros de fala simples:** Se errar uma palavra, apenas continue naturalmente. O professor valoriza a clareza da explicação técnica e a demonstração dos 3 testes rodando ao vivo!
