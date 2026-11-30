@@ -6,7 +6,7 @@ from typing import Any, Dict, Optional
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, status
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, Response
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from langchain_core.messages import HumanMessage
@@ -274,6 +274,12 @@ def painel_web():
 </html>
 """
 
+
+
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon():
+    """Retorna resposta vazia para requisição automática de ícone do navegador."""
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
 @app.get("/health", tags=["Status"])
