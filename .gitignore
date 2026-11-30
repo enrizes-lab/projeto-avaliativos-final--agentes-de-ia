@@ -20,6 +20,7 @@ htmlcov/
 # Logs e Dados Temporários
 *.log
 *.sqlite3
+*.db
 edital.html
 edital.txt
 edital_extraido.txt
