@@ -174,6 +174,7 @@ Para validar os cenários obrigatórios do edital de forma automatizada, execute
 ```bash
 python executar_testes.py
 ```
+*(Para inspecionar também os payloads JSON brutos completos, use a flag `python executar_testes.py --json`)*.
 
 Abaixo estão as requisições e respostas JSON obtidas:
 
