@@ -152,13 +152,7 @@ Verifique se a API do SaaS está ativa acessando a documentação interativa:
 python api/server.py
 ```
 O servidor inicializará em: **http://localhost:8001**
-
-Você tem **dois modos de visualização no navegador**:
-1. 🎨 **Painel Visual Interativo (Chat Web):** Acesse **[http://localhost:8001](http://localhost:8001)**
-   - Interface visual com botões de teste rápido para todos os cenários do edital.
-   - Ideal para gravação do vídeo de apresentação e validação em tempo real.
-2. 📑 **Swagger UI Oficial:** Acesse **[http://localhost:8001/docs](http://localhost:8001/docs)**
-   - Documentação OpenAPI técnica para testar os endpoints REST diretamente.
+- Documentação interativa Swagger: **http://localhost:8001/docs**
 
 ---
 
