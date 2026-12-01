@@ -4,6 +4,8 @@
 > 🏛️ **Curso:** CT Aperfeiçoar \| Agentes de IA T1  
 > 👨‍💻 **Autor:** Henrique Goulart da Silveira  
 > 👨‍🏫 **Orientador:** Prof. Junior Prado  
+> 🎬 **Vídeo de Apresentação e Demonstração:** [Assistir no Google Drive](https://drive.google.com/file/d/1TFAJ8xZlf5X_lhoyajIMzeClhe5BjFSc/view?usp=sharing)  
+> 💻 **Repositório GitHub:** [enrizes-lab/projeto-avaliativos-final--agentes-de-ia](https://github.com/enrizes-lab/projeto-avaliativos-final--agentes-de-ia)  
 
 ---
 
